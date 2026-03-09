@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<!-- saved from url=(0161)file:///C:/Users/songd/Downloads/%ED%81%B4%EB%A1%9C%EB%B2%84%20AI/%ED%81%B4%EB%A1%9C%EB%B2%84%20%EC%B0%A8%EB%9F%89%20%EA%B4%80%EB%A6%AC%20%EC%B5%9C%EC%8B%A0.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLOVER — 차량 관리 시스템 2026</title>
+<link href="./클로버 차량 관리 최신_files/css2" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--clover:#16a34a;--clover-dark:#0d7a32;--clover-deep:#064e1f;--clover-glow:rgba(22,163,74,0.12);--clover-glow2:rgba(22,163,74,0.06);
+--bg:#0c0f14;--bg2:#12161e;--bg3:#181d28;--bg4:#1e2433;
+--surface:#1a2030;--surface2:#212838;--surface-hover:#252d3e;
+--card:#1c2333;--card-border:rgba(255,255,255,0.06);--card-border-h:rgba(255,255,255,0.1);
+--text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;--text4:#475569;
+--v1:#3b82f6;--v1bg:rgba(59,130,246,0.1);--v1b:rgba(59,130,246,0.25);
+--v2:#a78bfa;--v2bg:rgba(167,139,250,0.1);--v2b:rgba(167,139,250,0.25);
+--v3:#fbbf24;--v3bg:rgba(251,191,36,0.1);--v3b:rgba(251,191,36,0.25);
+--danger:#ef4444;--danger-bg:rgba(239,68,68,0.1);
+--r:10px;--r2:14px;--r3:18px;
+--ease:cubic-bezier(0.4,0,0.2,1);
+}
+body{font-family:'Noto Sans KR','Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--text4);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text3)}
+
+/* ====== LAYOUT ====== */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:260px;background:var(--bg2);border-right:1px solid var(--card-border);padding:28px 20px;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+.main{margin-left:260px;flex:1;padding:28px 32px;min-height:100vh}
+
+/* ====== SIDEBAR ====== */
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:36px;padding:0 4px}
+.brand-icon{width:42px;height:42px;background:linear-gradient(135deg,#16a34a,#22d360);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 16px rgba(22,163,74,0.3)}
+.brand h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:var(--text);letter-spacing:-0.03em}
+.brand small{display:block;font-size:11px;color:var(--text3);font-weight:500;letter-spacing:0.02em;margin-top:1px}
+
+.nav-section{margin-bottom:28px}
+.nav-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text4);padding:0 12px;margin-bottom:8px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r);font-size:13.5px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .2s var(--ease);margin-bottom:2px;border:1px solid transparent}
+.nav-item:hover{background:var(--surface);color:var(--text)}
+.nav-item.active{background:var(--clover-glow);color:var(--clover);border-color:rgba(22,163,74,0.15);font-weight:700}
+.nav-item .nav-icon{font-size:16px;width:22px;text-align:center}
+.nav-item .nav-badge{margin-left:auto;background:var(--clover);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif}
+
+.sidebar-stats{margin-top:auto;padding:16px;background:var(--surface);border-radius:var(--r2);border:1px solid var(--card-border)}
+.sidebar-stats-title{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px}
+.mini-stat{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px}
+.mini-stat .label{color:var(--text2);display:flex;align-items:center;gap:6px}
+.mini-stat .label .dot{width:8px;height:8px;border-radius:3px}
+.mini-stat .val{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px}
+
+/* ====== HEADER ====== */
+.page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.page-title{font-size:26px;font-weight:800;letter-spacing:-0.03em}
+.page-title span{color:var(--clover)}
+.header-actions{display:flex;gap:8px}
+.btn{padding:9px 18px;border:none;border-radius:var(--r);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s var(--ease);font-family:inherit;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-glow{background:linear-gradient(135deg,#16a34a,#22d360);color:#fff;box-shadow:0 2px 12px rgba(22,163,74,0.3)}
+.btn-glow:hover{box-shadow:0 4px 20px rgba(22,163,74,0.45);transform:translateY(-1px)}
+.btn-glass{background:var(--surface);color:var(--text);border:1px solid var(--card-border)}
+.btn-glass:hover{background:var(--surface-hover);border-color:var(--card-border-h)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-icon{width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:14px}
+.btn-danger-subtle{background:var(--danger-bg);color:var(--danger);border:1px solid rgba(239,68,68,0.2)}
+.btn-danger-subtle:hover{background:rgba(239,68,68,0.18)}
+
+/* ====== STAT CARDS ====== */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.scard{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r2);padding:20px 22px;position:relative;overflow:hidden;transition:all .3s var(--ease)}
+.scard:hover{border-color:var(--card-border-h);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+.scard::after{content:'';position:absolute;top:0;right:0;width:80px;height:80px;border-radius:50%;filter:blur(40px);opacity:0.15;pointer-events:none}
+.scard.total::after{background:var(--clover)}
+.scard.sv1::after{background:var(--v1)}
+.scard.sv2::after{background:var(--v2)}
+.scard.sv3::after{background:var(--v3)}
+.scard-label{font-size:12px;font-weight:600;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em}
+.scard-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.4em;font-weight:800;letter-spacing:-0.04em;line-height:1}
+.scard.total .scard-val{color:var(--clover)}
+.scard.sv1 .scard-val{color:var(--v1)}
+.scard.sv2 .scard-val{color:var(--v2)}
+.scard.sv3 .scard-val{color:var(--v3)}
+.scard-sub{font-size:11px;color:var(--text4);margin-top:6px;font-weight:500}
+
+/* ====== CHARTS ====== */
+.charts-row{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-bottom:24px}
+.chart-panel{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r2);padding:24px}
+.chart-heading{font-size:14px;font-weight:700;color:var(--text);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.chart-heading span{font-size:15px}
+.donut-wrap{display:flex;align-items:center;justify-content:center;gap:36px}
+.donut-svg{width:150px;height:150px}
+.legend{display:flex;flex-direction:column;gap:14px}
+.legend-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text2)}
+.legend-dot{width:10px;height:10px;border-radius:4px}
+.legend-pct{margin-left:auto;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:var(--text);min-width:40px;text-align:right}
+.bar-chart{display:flex;flex-direction:column;gap:12px}
+.bar-row{display:flex;align-items:center;gap:12px}
+.bar-day{font-size:13px;font-weight:700;color:var(--text2);width:24px;text-align:center}
+.bar-track{flex:1;height:32px;background:var(--bg3);border-radius:8px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:8px;display:flex;align-items:center;padding-left:12px;transition:width 1s var(--ease)}
+.bar-fill-label{font-size:11px;font-weight:700;color:rgba(255,255,255,0.9)}
+.bar-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:var(--text);width:28px;text-align:right}
+
+/* ====== CONTROLS ====== */
+.controls-bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.search-wrap{position:relative;flex:1;min-width:200px;max-width:380px}
+.search-wrap input{width:100%;padding:10px 16px 10px 38px;border:1px solid var(--card-border);border-radius:var(--r);font-size:13px;font-family:inherit;background:var(--surface);color:var(--text);transition:all .2s var(--ease)}
+.search-wrap input::placeholder{color:var(--text4)}
+.search-wrap input:focus{outline:none;border-color:var(--clover);box-shadow:0 0 0 3px var(--clover-glow);background:var(--card)}
+.search-wrap::before{content:'⌕';position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--text4);pointer-events:none}
+.filter-sel{padding:10px 34px 10px 12px;border:1px solid var(--card-border);border-radius:var(--r);font-size:13px;font-family:inherit;font-weight:500;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;color:var(--text);cursor:pointer;transition:all .2s var(--ease)}
+.filter-sel:focus{outline:none;border-color:var(--clover);box-shadow:0 0 0 3px var(--clover-glow)}
+.controls-right{margin-left:auto;display:flex;gap:6px}
+
+/* ====== TABLE ====== */
+.table-wrap{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r2);overflow:hidden}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--bg3);border-bottom:1px solid var(--card-border)}
+th{padding:13px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);white-space:nowrap;user-select:none}
+th.sortable{cursor:pointer;transition:color .2s}
+th.sortable:hover{color:var(--clover)}
+th .si{font-size:9px;margin-left:3px;opacity:.4}
+th.sort-asc .si,th.sort-desc .si{opacity:1;color:var(--clover)}
+tbody tr{border-bottom:1px solid rgba(255,255,255,0.03);transition:background .15s}
+tbody tr:hover{background:var(--surface-hover)}
+td{padding:12px 14px;font-size:13px}
+.vbadge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:0.02em}
+.vbadge.b1{background:var(--v1bg);color:var(--v1);border:1px solid var(--v1b)}
+.vbadge.b2{background:var(--v2bg);color:var(--v2);border:1px solid var(--v2b)}
+.vbadge.b3{background:var(--v3bg);color:var(--v3);border:1px solid var(--v3b)}
+.name-cell{font-weight:700;color:var(--text)}
+.time-cell{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:12.5px;color:var(--text)}
+.day-chips{display:flex;gap:3px;flex-wrap:wrap}
+.day-chip{padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;background:var(--clover-glow);color:var(--clover);border:1px solid rgba(22,163,74,0.15)}
+.note-cell{max-width:180px;font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.note-cell:hover{white-space:normal;overflow:visible;background:var(--surface);padding:6px 8px;border-radius:6px;position:relative;z-index:5;box-shadow:0 4px 16px rgba(0,0,0,0.4)}
+.comp-chip{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;background:var(--danger-bg);color:var(--danger);border:1px solid rgba(239,68,68,0.2)}
+.actions-cell{display:flex;gap:4px}
+.table-footer{padding:12px 20px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--card-border);font-size:12px;color:var(--text3)}
+.table-footer em{font-style:normal;color:var(--clover);font-weight:800}
+.empty-state{text-align:center;padding:60px 20px}
+.empty-state .ei{font-size:48px;margin-bottom:12px;opacity:.3}
+.empty-state h3{font-size:16px;font-weight:700;color:var(--text2);margin-bottom:4px}
+.empty-state p{font-size:13px;color:var(--text4)}
+
+/* ====== SCHEDULE ====== */
+.schedule-panel{display:none}
+.schedule-panel.active{display:block}
+.list-panel{display:none}
+.list-panel.active{display:block}
+.day-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.dtab{padding:10px 22px;border:1px solid var(--card-border);border-radius:var(--r);background:var(--surface);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s var(--ease);font-family:inherit;color:var(--text2);display:flex;align-items:center;gap:6px}
+.dtab:hover{border-color:var(--card-border-h);color:var(--text)}
+.dtab.active{background:linear-gradient(135deg,#16a34a,#22d360);color:#fff;border-color:transparent;box-shadow:0 2px 12px rgba(22,163,74,0.3)}
+.dtab .dc{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;background:rgba(255,255,255,0.15);padding:1px 7px;border-radius:8px}
+.dtab.active .dc{background:rgba(255,255,255,0.25)}
+.sched-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lane{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r2);overflow:hidden}
+.lane-head{padding:14px 18px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--card-border)}
+.lane-head.lv1{background:var(--v1bg);color:var(--v1)}
+.lane-head.lv2{background:var(--v2bg);color:var(--v2)}
+.lane-head.lv3{background:var(--v3bg);color:var(--v3)}
+.lane-cnt{margin-left:auto;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;background:rgba(255,255,255,0.06);padding:2px 8px;border-radius:8px}
+.tg{border-bottom:1px solid rgba(255,255,255,0.03)}
+.tg:last-child{border-bottom:none}
+.tg-head{padding:8px 18px;font-size:11px;font-weight:700;color:var(--text4);text-transform:uppercase;letter-spacing:0.05em;background:var(--bg3);display:flex;align-items:center;gap:5px}
+.sr{padding:9px 18px;display:flex;align-items:center;gap:8px;transition:background .15s;font-size:13px}
+.sr:hover{background:var(--surface-hover)}
+.sr .sn{font-weight:700;white-space:nowrap;color:var(--text)}
+.sr .snote{font-size:11px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.sr .st{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:600;color:var(--text2);white-space:nowrap;margin-left:auto}
+.lane-empty{padding:28px;text-align:center;color:var(--text2);font-size:12px}
+
+/* ====== MODAL ====== */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(8px);z-index:1000;align-items:center;justify-content:center}
+.modal-bg.active{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--card-border);border-radius:var(--r3);max-width:540px;width:92%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 48px rgba(0,0,0,0.4);animation:mSlide .25s var(--ease)}
+@keyframes mSlide{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal-head{padding:24px 28px 18px;border-bottom:1px solid var(--card-border)}
+.modal-head h2{font-size:20px;font-weight:800;letter-spacing:-0.02em}
+.modal-body{padding:20px 28px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{margin-bottom:16px}
+.fg label{display:block;margin-bottom:5px;font-size:12px;font-weight:700;color:var(--text2)}
+.fg label .rq{color:var(--danger)}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 13px;border:1px solid var(--card-border);border-radius:var(--r);font-size:13px;font-family:inherit;background:var(--surface);color:var(--text);transition:all .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--clover);box-shadow:0 0 0 3px var(--clover-glow)}
+.fg textarea{resize:vertical;min-height:70px}
+.modal-foot{padding:16px 28px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--card-border);background:var(--bg3);border-radius:0 0 var(--r3) var(--r3)}
+
+/* ====== TOAST ====== */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--surface2);color:var(--text);padding:13px 20px;border-radius:var(--r);font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.4);border:1px solid var(--card-border);z-index:9999;transform:translateY(16px);opacity:0;transition:all .3s var(--ease);display:flex;align-items:center;gap:8px}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ====== RESPONSIVE ====== */
+@media(max-width:1100px){
+.sidebar{display:none}
+.main{margin-left:0}
+.sched-grid{grid-template-columns:1fr}
+.charts-row{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+.main{padding:16px}
+.stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.controls-bar{flex-direction:column}
+.search-wrap{max-width:none}
+.controls-right{margin-left:0;width:100%}
+.controls-right .btn{flex:1;justify-content:center}
+table{min-width:900px}
+.page-header{flex-direction:column;gap:12px;align-items:flex-start}
+.frow{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="brand">
+<div class="brand-icon">🍀</div>
+<div><h2>CLOVER</h2><small>차량 관리 시스템</small></div>
+</div>
+<div class="nav-section">
+<div class="nav-label">메뉴</div>
+<div class="nav-item active" onclick="go(&#39;list&#39;)"><span class="nav-icon">📋</span>학생 명단<span class="nav-badge" id="navTotal">61</span></div>
+<div class="nav-item" onclick="go(&#39;schedule&#39;)"><span class="nav-icon">🗓️</span>스케줄 보기</div>
+</div>
+<div class="nav-section">
+<div class="nav-label">관리</div>
+<div class="nav-item" onclick="openModal()"><span class="nav-icon">➕</span>학생 추가</div>
+<div class="nav-item" onclick="exportCSV()"><span class="nav-icon">📥</span>CSV 내보내기</div>
+<div class="nav-item" onclick="resetData()"><span class="nav-icon">🔄</span>데이터 초기화</div>
+</div>
+<div class="sidebar-stats">
+<div class="sidebar-stats-title">호차별 현황</div>
+<div class="mini-stat"><span class="label"><span class="dot" style="background:var(--v1)"></span>1호차</span><span class="val" style="color:var(--v1)" id="sv1">18</span></div>
+<div class="mini-stat"><span class="label"><span class="dot" style="background:var(--v2)"></span>2호차</span><span class="val" style="color:var(--v2)" id="sv2">32</span></div>
+<div class="mini-stat"><span class="label"><span class="dot" style="background:var(--v3)"></span>3호차</span><span class="val" style="color:var(--v3)" id="sv3">11</span></div>
+</div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+<div class="page-header">
+<div class="page-title"><span>학생 명단</span> 관리</div>
+<div class="header-actions">
+<button class="btn btn-glass" onclick="openModal()">➕ 학생 추가</button>
+<button class="btn btn-glow" onclick="exportCSV()">📥 내보내기</button>
+</div>
+</div>
+
+<!-- STATS -->
+<div class="stats-grid">
+<div class="scard total"><div class="scard-label">전체 학생</div><div class="scard-val" id="stTotal">61</div><div class="scard-sub">등록된 전체 인원</div></div>
+<div class="scard sv1"><div class="scard-label">1호차</div><div class="scard-val" id="st1">18</div><div class="scard-sub" id="st1pct">전체의 30%</div></div>
+<div class="scard sv2"><div class="scard-label">2호차</div><div class="scard-val" id="st2">32</div><div class="scard-sub" id="st2pct">전체의 52%</div></div>
+<div class="scard sv3"><div class="scard-label">3호차</div><div class="scard-val" id="st3">11</div><div class="scard-sub" id="st3pct">전체의 18%</div></div>
+</div>
+
+<!-- CHARTS -->
+<div class="charts-row">
+<div class="chart-panel">
+<div class="chart-heading"><span>🍩</span>호차별 분포</div>
+<div class="donut-wrap">
+<svg class="donut-svg" viewBox="0 0 42 42" id="donut"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="5"></circle><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#3b82f6" stroke-width="5" stroke-dasharray="29.508207272385256 70.49182848403146" stroke-dashoffset="25.000008939104177" stroke-linecap="round" style="transition:all .8s"></circle><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#a78bfa" stroke-width="5" stroke-dasharray="52.45903515090713 47.54100060550958" stroke-dashoffset="-4.508198333281079" stroke-linecap="round" style="transition:all .8s"></circle><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#fbbf24" stroke-width="5" stroke-dasharray="18.032793333124324 81.96724242329239" stroke-dashoffset="-56.967233484188206" stroke-linecap="round" style="transition:all .8s"></circle><text x="21" y="20.5" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="6" font-weight="800" fill="#f1f5f9">61</text><text x="21" y="25" text-anchor="middle" font-size="2.8" fill="#64748b">명</text></svg>
+<div class="legend" id="dLegend"><div class="legend-row"><span class="legend-dot" style="background:#3b82f6"></span>1호차<span class="legend-pct">18명 (30%)</span></div><div class="legend-row"><span class="legend-dot" style="background:#a78bfa"></span>2호차<span class="legend-pct">32명 (52%)</span></div><div class="legend-row"><span class="legend-dot" style="background:#fbbf24"></span>3호차<span class="legend-pct">11명 (18%)</span></div></div>
+</div>
+</div>
+<div class="chart-panel">
+<div class="chart-heading"><span>📊</span>요일별 이용 현황</div>
+<div class="bar-chart" id="barChart"><div class="bar-row"><div class="bar-day">월</div><div class="bar-track"><div class="bar-fill" style="width:93.54838709677419%;background:linear-gradient(90deg,#16a34a,#22d360)"><span class="bar-fill-label">29명</span></div></div><div class="bar-num">29</div></div><div class="bar-row"><div class="bar-day">화</div><div class="bar-track"><div class="bar-fill" style="width:87.09677419354838%;background:linear-gradient(90deg,#16a34a,#22d360)"><span class="bar-fill-label">27명</span></div></div><div class="bar-num">27</div></div><div class="bar-row"><div class="bar-day">수</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#16a34a,#22d360)"><span class="bar-fill-label">31명</span></div></div><div class="bar-num">31</div></div><div class="bar-row"><div class="bar-day">목</div><div class="bar-track"><div class="bar-fill" style="width:87.09677419354838%;background:linear-gradient(90deg,#16a34a,#22d360)"><span class="bar-fill-label">27명</span></div></div><div class="bar-num">27</div></div><div class="bar-row"><div class="bar-day">금</div><div class="bar-track"><div class="bar-fill" style="width:77.41935483870968%;background:linear-gradient(90deg,#16a34a,#22d360)"><span class="bar-fill-label">24명</span></div></div><div class="bar-num">24</div></div></div>
+</div>
+</div>
+
+<!-- LIST VIEW -->
+<div class="list-panel active" id="listPanel">
+<div class="controls-bar">
+<div class="search-wrap"><input type="text" id="searchInput" placeholder="이름, 주소, 메모 검색..."></div>
+<select class="filter-sel" id="fVeh"><option value="all">전체 호차</option><option value="1">🔵 1호차</option><option value="2">🟣 2호차</option><option value="3">🟡 3호차</option></select>
+<select class="filter-sel" id="fDay"><option value="all">전체 요일</option><option value="월">월</option><option value="화">화</option><option value="수">수</option><option value="목">목</option><option value="금">금</option></select>
+<select class="filter-sel" id="fStatus"><option value="all">전체</option><option value="comp">⚠️ 컴플레인</option><option value="new">🆕 신규</option></select>
+</div>
+<div class="table-wrap">
+<div class="table-scroll">
+<table>
+<thead><tr>
+<th class="sortable" data-k="vehicle">호차 <span class="si">↕</span></th>
+<th class="sortable" data-k="name">이름 <span class="si">↕</span></th>
+<th>연락처</th>
+<th class="sortable" data-k="pickup">등원 <span class="si">↕</span></th>
+<th class="sortable" data-k="dropoff">하원 <span class="si">↕</span></th>
+<th>요일</th>
+<th>주소</th>
+<th>특이사항</th>
+<th class="sortable" data-k="complaints">컴플레인 <span class="si">↕</span></th>
+<th>관리</th>
+</tr></thead>
+<tbody id="tbody"><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">강서윤</td>
+<td style="font-size:12px;color:var(--text2)">010-4728-0917</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="화목3 미경T">화목3 미경T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(0)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(0)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">강윤후</td>
+<td style="font-size:12px;color:var(--text2)">010-4066-1580</td>
+<td class="time-cell">19:20</td>
+<td class="time-cell">22:00</td>
+<td><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">제일풍경채 2차</td>
+<td><div class="note-cell" title="금740 마스터 반석T">금740 마스터 반석T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(1)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(1)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">강주하</td>
+<td style="font-size:12px;color:var(--text2)">010-6612-8171</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="하원은 이용 안함">하원은 이용 안함</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(2)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(2)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">구윤모</td>
+<td style="font-size:12px;color:var(--text2)">010-8966-7793</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="금 5시/7시20분">금 5시/7시20분</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(3)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(3)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">권리아</td>
+<td style="font-size:12px;color:var(--text2)">010-9398-9198</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="금 7시20분/10시, 화목 하원 1호차/금 2호차">금 7시20분/10시, 화목 하원 1호차/금 2호차</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(4)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(4)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b3">3호차</span></td>
+<td class="name-cell">김린아</td>
+<td style="font-size:12px;color:var(--text2)">010-9431-0946</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">20:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">루원 센트럴타운</td>
+<td><div class="note-cell" title="화목 6:00~8:45 승은T">화목 6:00~8:45 승은T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(5)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(5)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">김보성</td>
+<td style="font-size:12px;color:var(--text2)">010-9299-7877</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">—</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">한라비발디</td>
+<td><div class="note-cell" title="등원만 이용, 화목 6:00~8:45 지연T">등원만 이용, 화목 6:00~8:45 지연T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(6)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(6)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b3">3호차</span></td>
+<td class="name-cell">김예성</td>
+<td style="font-size:12px;color:var(--text2)">010-4106-6166</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">루원시티</td>
+<td><div class="note-cell" title="26년도 과학 월7:40~10시 하원">26년도 과학 월7:40~10시 하원</div></td>
+<td><span class="comp-chip">⚠ 2회</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(7)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(7)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">김유민</td>
+<td style="font-size:12px;color:var(--text2)">010-4860-6459</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(8)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(8)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b3">3호차</span></td>
+<td class="name-cell">김유하</td>
+<td style="font-size:12px;color:var(--text2)">010-4634-4206</td>
+<td class="time-cell">19:20</td>
+<td class="time-cell">22:00</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">루원시티</td>
+<td><div class="note-cell" title="주니어스펙반 월 5시 등원/10시 하원">주니어스펙반 월 5시 등원/10시 하원</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(9)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(9)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b3">3호차</span></td>
+<td class="name-cell">김준성</td>
+<td style="font-size:12px;color:var(--text2)">010-2706-8929</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="화,목 3시/4시50분">화,목 3시/4시50분</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(10)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(10)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">김준우</td>
+<td style="font-size:12px;color:var(--text2)">010-2785-3484</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">20:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">한신더휴APT</td>
+<td><div class="note-cell" title="화목 6:00~8:45 미경T">화목 6:00~8:45 미경T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(11)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(11)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">김지안</td>
+<td style="font-size:12px;color:var(--text2)">010-8900-8983</td>
+<td class="time-cell">19:20</td>
+<td class="time-cell">10:00</td>
+<td><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="과학 월7:40~10시">과학 월7:40~10시</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(12)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(12)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">김태현</td>
+<td style="font-size:12px;color:var(--text2)">010-3408-5813</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span></td>
+<td style="font-size:12px;color:var(--text2)">5단지 한신더휴</td>
+<td><div class="note-cell" title="월수 3:00~4:50 성욱T">월수 3:00~4:50 성욱T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(13)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(13)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b3">3호차</span></td>
+<td class="name-cell">김효준</td>
+<td style="font-size:12px;color:var(--text2)">010-6858-3389</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(14)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(14)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">마지우</td>
+<td style="font-size:12px;color:var(--text2)">010-3333-8196</td>
+<td class="time-cell">—</td>
+<td class="time-cell">—</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(15)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(15)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b3">3호차</span></td>
+<td class="name-cell">문세빈</td>
+<td style="font-size:12px;color:var(--text2)">010-9356-9998</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span></td>
+<td style="font-size:12px;color:var(--text2)">루원</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(16)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(16)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b3">3호차</span></td>
+<td class="name-cell">문수빈</td>
+<td style="font-size:12px;color:var(--text2)">010-9356-9998</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">루원</td>
+<td><div class="note-cell" title="월수금5 승은T, 금740 반석T, 금요일은 10시 하원차량">월수금5 승은T, 금740 반석T, 금요일은 10시 하원차량</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(17)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(17)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">박기윤</td>
+<td style="font-size:12px;color:var(--text2)">010-5248-7138</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">20:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="화목6 성욱T">화목6 성욱T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(18)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(18)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">박지한</td>
+<td style="font-size:12px;color:var(--text2)">010-3388-2103</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">수</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(19)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(19)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">배지한</td>
+<td style="font-size:12px;color:var(--text2)">010-6479-3252</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="금 7시20분/10시, 26년도 과학 수요일 7:40~10:00">금 7시20분/10시, 26년도 과학 수요일 7:40~10:00</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(20)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(20)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">성은우</td>
+<td style="font-size:12px;color:var(--text2)">010-8518-1554</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="금 5시/7시20분, 밀착">금 5시/7시20분, 밀착</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(21)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(21)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">송준석</td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">청라호반베르디움4차아파트</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(22)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(22)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">신주원</td>
+<td style="font-size:12px;color:var(--text2)">010-3362-4315</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="화 7시20분/10시">화 7시20분/10시</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(23)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(23)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b3">3호차</span></td>
+<td class="name-cell">신한결</td>
+<td style="font-size:12px;color:var(--text2)">010-5068-8417</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">20:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">루원린스트라우스</td>
+<td><div class="note-cell" title="화목6 성욱T">화목6 성욱T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(24)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(24)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">양서연</td>
+<td style="font-size:12px;color:var(--text2)">010-7142-4458</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(25)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(25)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">양하람</td>
+<td style="font-size:12px;color:var(--text2)">010-9741-0091</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="금 3시/4시50분, 26년도 과학 수요일 5:00~7:20">금 3시/4시50분, 26년도 과학 수요일 5:00~7:20</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(26)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(26)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">유현승</td>
+<td style="font-size:12px;color:var(--text2)">010-6322-8215</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">18:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="화 7시40분/10시, 화,목 2호차">화 7시40분/10시, 화,목 2호차</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(27)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(27)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">윤예서</td>
+<td style="font-size:12px;color:var(--text2)">010-9117-3542</td>
+<td class="time-cell">19:20</td>
+<td class="time-cell">22:00</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="등원만">등원만</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(28)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(28)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">윤진서</td>
+<td style="font-size:12px;color:var(--text2)">010-9117-3542</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(29)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(29)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">은지안</td>
+<td style="font-size:12px;color:var(--text2)">010-9058-3050</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">수</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(30)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(30)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">이규리</td>
+<td style="font-size:12px;color:var(--text2)">010-7373-0906</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">20:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">한라비발디</td>
+<td><div class="note-cell" title="화목 5:00~7:45 밀착">화목 5:00~7:45 밀착</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(31)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(31)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">이서영</td>
+<td style="font-size:12px;color:var(--text2)">010-9053-8816</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(32)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(32)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">이세연</td>
+<td style="font-size:12px;color:var(--text2)">010-8488-6185</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">—</td>
+<td><span class="day-chip">수</span></td>
+<td style="font-size:12px;color:var(--text2)">동양엔파트</td>
+<td><div class="note-cell" title="하원은 이용안함">하원은 이용안함</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(33)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(33)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">이윤지</td>
+<td style="font-size:12px;color:var(--text2)">010-8559-3694</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">더샵 레이크파크</td>
+<td><div class="note-cell" title="월수금 3:00~4:50 지연T">월수금 3:00~4:50 지연T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(34)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(34)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">이지형</td>
+<td style="font-size:12px;color:var(--text2)">010-4714-7603</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(35)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(35)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">정윤오</td>
+<td style="font-size:12px;color:var(--text2)">010-9996-2377</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">22:00</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">청라제일풍경채</td>
+<td><div class="note-cell" title="주니어스펙반 월 5시 등원/10시 하원">주니어스펙반 월 5시 등원/10시 하원</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(36)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(36)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">정은호</td>
+<td style="font-size:12px;color:var(--text2)">010-2531-3358</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="금 5시/7시20분, 26년도 과학 월5 하이탑">금 5시/7시20분, 26년도 과학 월5 하이탑</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(37)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(37)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">정이안</td>
+<td style="font-size:12px;color:var(--text2)">010-3456-6642</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">한신더휴</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(38)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(38)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">정지엘</td>
+<td style="font-size:12px;color:var(--text2)">010-4214-9640</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">월</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(39)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(39)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">정하윤</td>
+<td style="font-size:12px;color:var(--text2)">010-2782-6082</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="클리닉 이용으로 차량 7시20분">클리닉 이용으로 차량 7시20분</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(40)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(40)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">조민준</td>
+<td style="font-size:12px;color:var(--text2)">010-2901-9739</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">수</span></td>
+<td style="font-size:12px;color:var(--text2)">제일풍경채 2차</td>
+<td><div class="note-cell" title="매주 수요일만 이용">매주 수요일만 이용</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(41)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(41)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b3">3호차</span></td>
+<td class="name-cell">조예빈</td>
+<td style="font-size:12px;color:var(--text2)">010-2554-7465</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">루원시티프라디움</td>
+<td><div class="note-cell" title="화목3 미경T">화목3 미경T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(42)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(42)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">천은서</td>
+<td style="font-size:12px;color:var(--text2)">010-8942-8313</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">한양수자인 레이크블루</td>
+<td><div class="note-cell" title="월수금5 미경T">월수금5 미경T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(43)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(43)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">천은채</td>
+<td style="font-size:12px;color:var(--text2)">010-8942-8313</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">한양수자인 레이크블루</td>
+<td><div class="note-cell" title="월수금5 미경T">월수금5 미경T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(44)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(44)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">최노아</td>
+<td style="font-size:12px;color:var(--text2)">010-4245-2304</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="컴플레인 1회(인솔관련)">컴플레인 1회(인솔관련)</div></td>
+<td><span class="comp-chip">⚠ 1회</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(45)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(45)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b3">3호차</span></td>
+<td class="name-cell">최유민</td>
+<td style="font-size:12px;color:var(--text2)">010-4912-8547</td>
+<td class="time-cell">19:20</td>
+<td class="time-cell">10:00</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(46)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(46)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b3">3호차</span></td>
+<td class="name-cell">최유현</td>
+<td style="font-size:12px;color:var(--text2)">010-4912-8547</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">20:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="등원 탈 때 차량 자주 늦음">등원 탈 때 차량 자주 늦음</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(47)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(47)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">한성원</td>
+<td style="font-size:12px;color:var(--text2)">010-5263-5099</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(48)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(48)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">한주원</td>
+<td style="font-size:12px;color:var(--text2)">010-5263-5099</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(49)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(49)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">황시우</td>
+<td style="font-size:12px;color:var(--text2)">010-8700-6904</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">—</td>
+<td><div class="note-cell" title="금 7시20분/10시">금 7시20분/10시</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(50)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(50)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">황우빈</td>
+<td style="font-size:12px;color:var(--text2)">010-5532-1349</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">20:45</td>
+<td><span class="day-chip">월</span><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">청라레이크블루</td>
+<td><div class="note-cell" title="과학 월7:40~10시, 화목 6:00~8:45 승은T">과학 월7:40~10시, 화목 6:00~8:45 승은T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(51)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(51)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">안유준</td>
+<td style="font-size:12px;color:var(--text2)">010-6363-0326</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">한양수자인 레이크블루</td>
+<td><div class="note-cell" title="화,목 3:00~5:45 미경T">화,목 3:00~5:45 미경T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(52)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(52)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">안예은</td>
+<td style="font-size:12px;color:var(--text2)">010-6363-0326</td>
+<td class="time-cell">19:20</td>
+<td class="time-cell">22:00</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">한양수자인 레이크블루</td>
+<td><div class="note-cell" title="">—</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(53)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(53)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">민병현</td>
+<td style="font-size:12px;color:var(--text2)">010-8924-8211</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">한화꿈에그린</td>
+<td><div class="note-cell" title="등원-경명초 / 하원-한화꿈에그린">등원-경명초 / 하원-한화꿈에그린</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(54)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(54)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">조윤</td>
+<td style="font-size:12px;color:var(--text2)">010-2989-1552</td>
+<td class="time-cell">17:00</td>
+<td class="time-cell">19:20</td>
+<td><span class="day-chip">월</span><span class="day-chip">수</span><span class="day-chip">금</span></td>
+<td style="font-size:12px;color:var(--text2)">비지니스로 182번길 3-11</td>
+<td><div class="note-cell" title="월수금5 미경T">월수금5 미경T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(55)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(55)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">조유하</td>
+<td style="font-size:12px;color:var(--text2)">010-3298-2037</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">청라 커낼로 163</td>
+<td><div class="note-cell" title="화목3 미경T">화목3 미경T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(56)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(56)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">노엘</td>
+<td style="font-size:12px;color:var(--text2)">010-7503-0926</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">제일풍경채 2차</td>
+<td><div class="note-cell" title="화목3 성욱T, 목5 미들 지연T, 목요일은 7시 20분 하원차량">화목3 성욱T, 목5 미들 지연T, 목요일은 7시 20분 하원차량</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(57)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(57)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b1">1호차</span></td>
+<td class="name-cell">고재원</td>
+<td style="font-size:12px;color:var(--text2)">010-6431-3386</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:00</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">청라커낼로 163</td>
+<td><div class="note-cell" title="화목 3시 지연T, 목5 미들 지연T, 목요일은 하원 7시 20분 차량">화목 3시 지연T, 목5 미들 지연T, 목요일은 하원 7시 20분 차량</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(58)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(58)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">나가빈</td>
+<td style="font-size:12px;color:var(--text2)">010-7192-8488</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">17:45</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">청라 한울로 67번길 20</td>
+<td><div class="note-cell" title="화목3 지연T / 매주 클리닉 후 5시 45분 하원차량 탑승">화목3 지연T / 매주 클리닉 후 5시 45분 하원차량 탑승</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(59)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(59)" title="삭제">🗑️</button></div></td>
+</tr><tr>
+<td><span class="vbadge b2">2호차</span></td>
+<td class="name-cell">이루하</td>
+<td style="font-size:12px;color:var(--text2)">010-2966-3416</td>
+<td class="time-cell">15:00</td>
+<td class="time-cell">16:50</td>
+<td><span class="day-chip">화</span><span class="day-chip">목</span></td>
+<td style="font-size:12px;color:var(--text2)">제일풍경채 2차</td>
+<td><div class="note-cell" title="화목 3시 지연T">화목 3시 지연T</div></td>
+<td><span style="color:var(--text2)">—</span></td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(60)" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(60)" title="삭제">🗑️</button></div></td>
+</tr></tbody>
+</table>
+</div>
+<div class="table-footer"><div id="rCount">검색 결과 <em>61</em>명 / 전체 61명</div><div id="cSum"><span style="color:var(--danger);font-weight:700">⚠️ 컴플레인 3건 (2명)</span></div></div>
+</div>
+</div>
+
+<!-- SCHEDULE VIEW -->
+<div class="schedule-panel" id="schedPanel">
+<div class="day-tabs" id="dayTabs"><button class="dtab active" onclick="selDay(&#39;월&#39;)">월요일<span class="dc">29</span></button><button class="dtab " onclick="selDay(&#39;화&#39;)">화요일<span class="dc">27</span></button><button class="dtab " onclick="selDay(&#39;수&#39;)">수요일<span class="dc">31</span></button><button class="dtab " onclick="selDay(&#39;목&#39;)">목요일<span class="dc">27</span></button><button class="dtab " onclick="selDay(&#39;금&#39;)">금요일<span class="dc">24</span></button></div>
+<div class="sched-grid" id="schedGrid"><div class="lane"><div class="lane-head lv1">🚌 1호차<span class="lane-cnt">11명</span></div><div class="tg"><div class="tg-head">🕐 등원 15:00</div><div class="sr"><span class="sn">김태현</span><span class="snote">월수 3:00~4:50 성욱T</span><span class="st">15:00 → 16:50</span></div><div class="sr"><span class="sn">양서연</span><span class="snote"></span><span class="st">15:00 → 16:50</span></div><div class="sr"><span class="sn">양하람</span><span class="snote">금 3시/4시50분, 26년도 과학 수요일 5:00~7:20</span><span class="st">15:00 → 16:50</span></div><div class="sr"><span class="sn">윤진서</span><span class="snote"></span><span class="st">15:00 → 16:50</span></div><div class="sr"><span class="sn">이윤지</span><span class="snote">월수금 3:00~4:50 지연T</span><span class="st">15:00 → 16:50</span></div><div class="sr"><span class="sn">한성원</span><span class="snote"></span><span class="st">15:00 → 16:50</span></div><div class="sr"><span class="sn">한주원</span><span class="snote"></span><span class="st">15:00 → 16:50</span></div></div><div class="tg"><div class="tg-head">🕐 등원 17:00</div><div class="sr"><span class="sn">송준석</span><span class="snote"></span><span class="st">17:00 → 19:20</span></div><div class="sr"><span class="sn">유현승</span><span class="snote">화 7시40분/10시, 화,목 2호차</span><span class="st">17:00 → 18:50</span></div></div><div class="tg"><div class="tg-head">🕐 등원 19:20</div><div class="sr"><span class="sn">윤예서</span><span class="snote">등원만</span><span class="st">19:20 → 22:00</span></div></div><div class="tg"><div class="tg-head">🕐 등원 미정</div><div class="sr"><span class="sn">마지우</span><span class="snote"></span><span class="st">? → ?</span></div></div></div><div class="lane"><div class="lane-head lv2">🚌 2호차<span class="lane-cnt">12명</span></div><div class="tg"><div class="tg-head">🕐 등원 15:00</div><div class="sr"><span class="sn">강주하</span><span class="snote">하원은 이용 안함</span><span class="st">15:00 → 16:50</span></div><div class="sr"><span class="sn">신주원</span><span class="snote">화 7시20분/10시</span><span class="st">15:00 → 16:50</span></div><div class="sr"><span class="sn">정이안</span><span class="snote"></span><span class="st">15:00 → 16:50</span></div><div class="sr"><span class="sn">정하윤</span><span class="snote">클리닉 이용으로 차량 7시20분</span><span class="st">15:00 → 19:20</span></div><div class="sr"><span class="sn">최노아</span><span class="snote">컴플레인 1회(인솔관련)</span><span class="st">15:00 → 16:50</span></div></div><div class="tg"><div class="tg-head">🕐 등원 17:00</div><div class="sr"><span class="sn">정윤오</span><span class="snote">주니어스펙반 월 5시 등원/10시 하원</span><span class="st">17:00 → 22:00</span></div><div class="sr"><span class="sn">정지엘</span><span class="snote"></span><span class="st">17:00 → 19:20</span></div><div class="sr"><span class="sn">천은서</span><span class="snote">월수금5 미경T</span><span class="st">17:00 → 19:20</span></div><div class="sr"><span class="sn">천은채</span><span class="snote">월수금5 미경T</span><span class="st">17:00 → 19:20</span></div><div class="sr"><span class="sn">황우빈</span><span class="snote">과학 월7:40~10시, 화목 6:00~8:45 승은T</span><span class="st">17:00 → 20:45</span></div><div class="sr"><span class="sn">조윤</span><span class="snote">월수금5 미경T</span><span class="st">17:00 → 19:20</span></div></div><div class="tg"><div class="tg-head">🕐 등원 19:20</div><div class="sr"><span class="sn">안예은</span><span class="snote"></span><span class="st">19:20 → 22:00</span></div></div></div><div class="lane"><div class="lane-head lv3">🚌 3호차<span class="lane-cnt">6명</span></div><div class="tg"><div class="tg-head">🕐 등원 15:00</div><div class="sr"><span class="sn">김예성</span><span class="snote">26년도 과학 월7:40~10시 하원</span><span class="st">15:00 → 19:20</span></div><div class="sr"><span class="sn">김준성</span><span class="snote">화,목 3시/4시50분</span><span class="st">15:00 → 16:50</span></div><div class="sr"><span class="sn">문세빈</span><span class="snote"></span><span class="st">15:00 → 19:20</span></div><div class="sr"><span class="sn">문수빈</span><span class="snote">월수금5 승은T, 금740 반석T, 금요일은 10시 하원차량</span><span class="st">15:00 → 19:20</span></div></div><div class="tg"><div class="tg-head">🕐 등원 19:20</div><div class="sr"><span class="sn">김유하</span><span class="snote">주니어스펙반 월 5시 등원/10시 하원</span><span class="st">19:20 → 22:00</span></div><div class="sr"><span class="sn">최유민</span><span class="snote"></span><span class="st">19:20 → 10:00</span></div></div></div></div>
+</div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal">
+<div class="modal-box">
+<div class="modal-head"><h2 id="mTitle">학생 추가</h2></div>
+<div class="modal-body">
+<div class="fg"><label>학생 이름 <span class="rq">*</span></label><input id="mName"></div>
+<div class="frow">
+<div class="fg"><label>연락처</label><input id="mPhone" placeholder="010-0000-0000"></div>
+<div class="fg"><label>호차 <span class="rq">*</span></label><select id="mVeh"><option value="">선택</option><option value="1">1호차</option><option value="2">2호차</option><option value="3">3호차</option></select></div>
+</div>
+<div class="frow">
+<div class="fg"><label>등원 시간</label><input type="time" id="mPickup"></div>
+<div class="fg"><label>하원 시간</label><input type="time" id="mDropoff"></div>
+</div>
+<div class="frow">
+<div class="fg"><label>수업 요일</label><input id="mDays" placeholder="월수금"></div>
+<div class="fg"><label>주소</label><input id="mAddr" placeholder="아파트명"></div>
+</div>
+<div class="fg"><label>특이사항</label><textarea id="mNotes" placeholder="특이사항"></textarea></div>
+<div class="fg"><label>컴플레인 횟수</label><input type="number" id="mComp" min="0" value="0"></div>
+</div>
+<div class="modal-foot">
+<button class="btn btn-glass" onclick="closeModal()">취소</button>
+<button class="btn btn-glow" onclick="saveStudent()">💾 저장</button>
+</div>
+</div>
+</div>
+<div class="toast" id="toast">✅ 추가 완료</div>
+
+<script>
+const D=[
+{n:"강서윤",p:"010-4728-0917",v:"2",pu:"15:00",dr:"17:45",d:"화목",a:"",no:"화목3 미경T",c:0},
+{n:"강윤후",p:"010-4066-1580",v:"2",pu:"19:20",dr:"22:00",d:"금",a:"제일풍경채 2차",no:"금740 마스터 반석T",c:0},
+{n:"강주하",p:"010-6612-8171",v:"2",pu:"15:00",dr:"16:50",d:"월수금",a:"",no:"하원은 이용 안함",c:0},
+{n:"구윤모",p:"010-8966-7793",v:"2",pu:"15:00",dr:"17:45",d:"화목",a:"",no:"금 5시/7시20분",c:0},
+{n:"권리아",p:"010-9398-9198",v:"1",pu:"15:00",dr:"17:45",d:"화목금",a:"",no:"금 7시20분/10시, 화목 하원 1호차/금 2호차",c:0},
+{n:"김린아",p:"010-9431-0946",v:"3",pu:"17:00",dr:"20:45",d:"화목",a:"루원 센트럴타운",no:"화목 6:00~8:45 승은T",c:0},
+{n:"김보성",p:"010-9299-7877",v:"2",pu:"17:00",dr:"",d:"화목",a:"한라비발디",no:"등원만 이용, 화목 6:00~8:45 지연T",c:0},
+{n:"김예성",p:"010-4106-6166",v:"3",pu:"15:00",dr:"19:20",d:"월수금",a:"루원시티",no:"26년도 과학 월7:40~10시 하원",c:2},
+{n:"김유민",p:"010-4860-6459",v:"2",pu:"15:00",dr:"17:45",d:"화목",a:"",no:"",c:0},
+{n:"김유하",p:"010-4634-4206",v:"3",pu:"19:40",dr:"22:00",d:"월수금",a:"루원시티",no:"주니어스펙반 월 5시 등원/10시 하원",c:0},
+{n:"김준성",p:"010-2706-8929",v:"3",pu:"15:00",dr:"16:50",d:"월수금",a:"",no:"화,목 3시/4시50분",c:0},
+{n:"김준우",p:"010-2785-3484",v:"2",pu:"17:00",dr:"20:45",d:"화목",a:"한신더휴APT",no:"화목 6:00~8:45 미경T",c:0},
+{n:"김지안",p:"010-8900-8983",v:"1",pu:"19:20",dr:"10:00",d:"금",a:"",no:"과학 월7:40~10시",c:0},
+{n:"김태현",p:"010-3408-5813",v:"1",pu:"15:00",dr:"16:50",d:"월수",a:"5단지 한신더휴",no:"월수 3:00~4:50 성욱T",c:0},
+{n:"김효준",p:"010-6858-3389",v:"3",pu:"15:00",dr:"16:50",d:"화목",a:"",no:"",c:0},
+{n:"마지우",p:"010-3333-8196",v:"1",pu:"",dr:"",d:"월수금",a:"",no:"",c:0},
+{n:"문세빈",p:"010-9356-9998",v:"3",pu:"15:00",dr:"16:50",d:"월수",a:"루원",no:"",c:0},
+{n:"문수빈",p:"010-9356-9998",v:"3",pu:"15:00",dr:"19:20",d:"월수금",a:"루원",no:"월수금5 승은T, 금740 반석T, 금요일은 10시 하원차량",c:0},
+{n:"박기윤",p:"010-5248-7138",v:"2",pu:"17:00",dr:"20:45",d:"화목",a:"",no:"화목6 성욱T",c:0},
+{n:"박지한",p:"010-3388-2103",v:"2",pu:"17:00",dr:"19:20",d:"수",a:"",no:"",c:0},
+{n:"배지한",p:"010-6479-3252",v:"2",pu:"15:00",dr:"17:45",d:"화목",a:"",no:"금 7시20분/10시, 26년도 과학 수요일 7:40~10:00",c:0},
+{n:"성은우",p:"010-8518-1554",v:"2",pu:"15:00",dr:"16:50",d:"화목",a:"",no:"금 5시/7시20분, 밀착",c:0},
+{n:"송준석",p:"",v:"1",pu:"17:00",dr:"19:20",d:"월수금",a:"청라호반베르디움4차아파트",no:"",c:0},
+{n:"신주원",p:"010-3362-4315",v:"2",pu:"15:00",dr:"16:50",d:"월수금",a:"",no:"화 7시20분/10시",c:0},
+{n:"신한결",p:"010-5068-8417",v:"3",pu:"17:00",dr:"20:45",d:"화목",a:"루원린스트라우스",no:"화목6 성욱T",c:0},
+{n:"양서연",p:"010-7142-4458",v:"1",pu:"15:00",dr:"16:50",d:"월수금",a:"",no:"",c:0},
+{n:"양하람",p:"010-9741-0091",v:"1",pu:"15:00",dr:"16:50",d:"월수",a:"",no:"금 3시/4시50분, 26년도 과학 수요일 5:00~7:20",c:0},
+{n:"엄기윤",p:"010-8766-2628",v:"1",pu:"07:40",dr:"10:00",d:"금",a:"",no:"컴플레인 1회(못탐)",c:1},
+{n:"유현승",p:"010-6322-8215",v:"1",pu:"17:00",dr:"18:50",d:"월수금",a:"",no:"화 7시40분/10시, 화,목 2호차",c:0},
+{n:"윤예서",p:"010-9117-3542",v:"1",pu:"07:40",dr:"10:00",d:"월수금",a:"",no:"등원만",c:0},
+{n:"윤진서",p:"010-9117-3542",v:"1",pu:"15:00",dr:"16:50",d:"월수금",a:"",no:"",c:0},
+{n:"은지안",p:"010-9058-3050",v:"1",pu:"17:00",dr:"19:20",d:"수",a:"",no:"",c:0},
+{n:"이규리",p:"010-7373-0906",v:"2",pu:"17:00",dr:"20:45",d:"화목",a:"한라비발디",no:"화목 5:00~7:45 밀착",c:0},
+{n:"이서영",p:"010-9053-8816",v:"2",pu:"15:00",dr:"17:45",d:"화목",a:"",no:"",c:0},
+{n:"이세연",p:"010-8488-6185",v:"1",pu:"17:00",dr:"",d:"수",a:"동양엔파트",no:"하원은 이용안함",c:0},
+{n:"이윤지",p:"010-8559-3694",v:"1",pu:"15:00",dr:"16:50",d:"월수금",a:"더샵 레이크파크",no:"월수금 3:00~4:50 지연T",c:0},
+{n:"이지형",p:"010-4714-7603",v:"2",pu:"15:00",dr:"17:45",d:"화목",a:"",no:"",c:0},
+{n:"정윤오",p:"010-9996-2377",v:"2",pu:"17:00",dr:"22:00",d:"월수금",a:"청라제일풍경채",no:"주니어스펙반 월 5시 등원/10시 하원",c:0},
+{n:"정은호",p:"010-2531-3358",v:"2",pu:"15:00",dr:"17:45",d:"화목",a:"",no:"금 5시/7시20분, 26년도 과학 월5 하이탑",c:0},
+{n:"정이안",p:"010-3456-6642",v:"2",pu:"15:00",dr:"16:50",d:"월수금",a:"한신더휴",no:"",c:0},
+{n:"정지엘",p:"010-4214-9640",v:"2",pu:"17:00",dr:"19:20",d:"월",a:"",no:"",c:0},
+{n:"정하윤",p:"010-2782-6082",v:"2",pu:"15:00",dr:"19:20",d:"월수금",a:"",no:"클리닉 이용으로 차량 7시20분",c:0},
+{n:"조민준",p:"010-2901-9739",v:"2",pu:"17:00",dr:"19:20",d:"수",a:"제일풍경채 2차",no:"매주 수요일만 이용",c:0},
+{n:"조예빈",p:"010-2554-7465",v:"3",pu:"15:00",dr:"19:20",d:"화목",a:"루원시티프라디움",no:"화목3 미경T",c:0},
+{n:"천은서",p:"010-8942-8313",v:"2",pu:"17:00",dr:"19:20",d:"월수금",a:"한양수자인 레이크블루",no:"월수금5 미경T",c:0},
+{n:"천은채",p:"010-8942-8313",v:"2",pu:"17:00",dr:"19:20",d:"월수금",a:"한양수자인 레이크블루",no:"월수금5 미경T",c:0},
+{n:"최노아",p:"010-4245-2304",v:"2",pu:"15:00",dr:"16:50",d:"월수",a:"",no:"컴플레인 1회(인솔관련)",c:1},
+{n:"최유민",p:"010-4912-8547",v:"3",pu:"19:20",dr:"10:00",d:"월수금",a:"",no:"",c:0},
+{n:"최유현",p:"010-4912-8547",v:"3",pu:"17:00",dr:"20:45",d:"화목",a:"",no:"등원 탈 때 차량 자주 늦음",c:0},
+{n:"한성원",p:"010-5263-5099",v:"1",pu:"15:00",dr:"16:50",d:"월수",a:"",no:"",c:0},
+{n:"한주원",p:"010-5263-5099",v:"1",pu:"15:00",dr:"16:50",d:"월수",a:"",no:"",c:0},
+{n:"황시우",p:"010-8700-6904",v:"1",pu:"15:00",dr:"17:45",d:"화목",a:"",no:"금 7시20분/10시",c:0},
+{n:"황우빈",p:"010-5532-1349",v:"2",pu:"17:00",dr:"20:45",d:"월화목",a:"청라레이크블루",no:"과학 월7:40~10시, 화목 6:00~8:45 승은T",c:0},
+{n:"안유준",p:"010-6363-0326",v:"2",pu:"15:00",dr:"17:45",d:"화목",a:"한양수자인 레이크블루",no:"화,목 3:00~5:45 미경T",c:0},
+{n:"안예은",p:"010-6363-0326",v:"2",pu:"19:20",dr:"22:00",d:"월수금",a:"한양수자인 레이크블루",no:"",c:0},
+{n:"민병현",p:"010-8924-8211",v:"2",pu:"15:00",dr:"17:45",d:"화목",a:"한화꿈에그린",no:"등원-경명초 / 하원-한화꿈에그린",c:0},
+{n:"조윤",p:"010-2989-1552",v:"2",pu:"17:00",dr:"19:20",d:"월수금",a:"비지니스로 182번길 3-11",no:"월수금5 미경T",c:0},
+{n:"조유하",p:"010-3298-2037",v:"1",pu:"15:00",dr:"16:50",d:"화목",a:"청라 커낼로 163",no:"화목3 미경T",c:0},
+{n:"노엘",p:"010-7503-0926",v:"2",pu:"15:00",dr:"16:50",d:"화목",a:"제일풍경채 2차",no:"화목3 성욱T, 목5 미들 지연T, 목요일은 7시 20분 하원차량",c:0},
+{n:"고재원",p:"010-6431-3386",v:"1",pu:"15:00",dr:"17:00",d:"화목",a:"청라커낼로 163",no:"화목 3시 지연T, 목5 미들 지연T, 목요일은 하원 7시 20분 차량",c:0},
+{n:"나가빈",p:"010-7192-8488",v:"2",pu:"15:00",dr:"17:45",d:"화목",a:"청라 한울로 67번길 20",no:"화목3 지연T / 매주 클리닉 후 5시 45분 하원차량 탑승",c:0},
+{n:"김재윤",p:"010-3248-1761",v:"1",pu:"15:00",dr:"17:45",d:"화목",a:"청라 3동 유보라아파트",no:"",c:0}
+];
+
+let students=[], editIdx=-1, sortState={k:null,dir:'asc'}, curDay='월';
+
+function expand(s){return{name:s.n,phone:s.p,vehicle:s.v,pickupTime:s.pu,dropoffTime:s.dr,classDays:s.d,address:s.a,notes:s.no,complaints:s.c}}
+function init(){
+const saved=localStorage.getItem('clover2026v3');
+if(saved){students=JSON.parse(saved)}else{students=D.map(expand);save()}
+renderAll();setupSort();
+}
+function save(){localStorage.setItem('clover2026v3',JSON.stringify(students))}
+function renderAll(){updateStats();renderCharts();renderTable();renderSchedule()}
+
+// STATS
+function updateStats(){
+const t=students.length,c1=students.filter(s=>s.vehicle==='1').length,c2=students.filter(s=>s.vehicle==='2').length,c3=students.filter(s=>s.vehicle==='3').length;
+document.getElementById('stTotal').textContent=t;
+document.getElementById('st1').textContent=c1;document.getElementById('st2').textContent=c2;document.getElementById('st3').textContent=c3;
+document.getElementById('st1pct').textContent=`전체의 ${t?Math.round(c1/t*100):0}%`;
+document.getElementById('st2pct').textContent=`전체의 ${t?Math.round(c2/t*100):0}%`;
+document.getElementById('st3pct').textContent=`전체의 ${t?Math.round(c3/t*100):0}%`;
+document.getElementById('sv1').textContent=c1;document.getElementById('sv2').textContent=c2;document.getElementById('sv3').textContent=c3;
+document.getElementById('navTotal').textContent=t;
+}
+
+// CHARTS
+function renderCharts(){
+const items=[{l:'1호차',cnt:students.filter(s=>s.vehicle==='1').length,col:'#3b82f6'},{l:'2호차',cnt:students.filter(s=>s.vehicle==='2').length,col:'#a78bfa'},{l:'3호차',cnt:students.filter(s=>s.vehicle==='3').length,col:'#fbbf24'}];
+const tot=items.reduce((a,b)=>a+b.cnt,0)||1;
+const circ=2*Math.PI*15.9155;
+let off=circ*0.25;
+let svg=`<circle cx="21" cy="21" r="15.9155" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="5"/>`;
+items.forEach(i=>{const pct=i.cnt/tot;const dash=circ*pct;svg+=`<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${i.col}" stroke-width="5" stroke-dasharray="${dash} ${circ-dash}" stroke-dashoffset="${off}" stroke-linecap="round" style="transition:all .8s"/>`;off-=dash});
+svg+=`<text x="21" y="20.5" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="6" font-weight="800" fill="#f1f5f9">${tot}</text><text x="21" y="25" text-anchor="middle" font-size="2.8" fill="#64748b">명</text>`;
+document.getElementById('donut').innerHTML=svg;
+document.getElementById('dLegend').innerHTML=items.map(i=>`<div class="legend-row"><span class="legend-dot" style="background:${i.col}"></span>${i.l}<span class="legend-pct">${i.cnt}명 (${Math.round(i.cnt/tot*100)}%)</span></div>`).join('');
+
+const days=['월','화','수','목','금'];let mx=0;
+const dc=days.map(d=>{const cnt=students.filter(s=>s.classDays&&s.classDays.includes(d)).length;if(cnt>mx)mx=cnt;return{d,cnt}});mx=mx||1;
+document.getElementById('barChart').innerHTML=dc.map(x=>{const pct=x.cnt/mx*100;return`<div class="bar-row"><div class="bar-day">${x.d}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,#16a34a,#22d360)">${pct>18?`<span class="bar-fill-label">${x.cnt}명</span>`:''}</div></div><div class="bar-num">${x.cnt}</div></div>`}).join('');
+}
+
+// TABLE
+function getFiltered(){
+const fv=document.getElementById('fVeh').value,fd=document.getElementById('fDay').value,fs=document.getElementById('fStatus').value,q=document.getElementById('searchInput').value.toLowerCase();
+return students.filter(s=>{
+if(fv!=='all'&&s.vehicle!==fv)return false;
+if(fd!=='all'&&(!s.classDays||!s.classDays.includes(fd)))return false;
+if(fs==='comp'&&s.complaints<=0)return false;
+if(fs==='new'&&(!s.notes||!s.notes.includes('신규')))return false;
+if(q&&!s.name.toLowerCase().includes(q)&&!s.address.toLowerCase().includes(q)&&!(s.notes&&s.notes.toLowerCase().includes(q)))return false;
+return true;
+});
+}
+function doSort(list){
+if(!sortState.k)return list;const k=sortState.k,d=sortState.dir==='asc'?1:-1;
+return[...list].sort((a,b)=>{let va,vb;
+if(k==='name'){va=a.name;vb=b.name}
+else if(k==='vehicle'){va=a.vehicle;vb=b.vehicle}
+else if(k==='pickup'){va=a.pickupTime||'zz';vb=b.pickupTime||'zz'}
+else if(k==='dropoff'){va=a.dropoffTime||'zz';vb=b.dropoffTime||'zz'}
+else if(k==='complaints'){return(a.complaints-b.complaints)*d}
+return va<vb?-d:va>vb?d:0});
+}
+function renderTable(){
+const tbody=document.getElementById('tbody');
+let f=doSort(getFiltered());
+if(!f.length){tbody.innerHTML=`<tr><td colspan="10"><div class="empty-state"><div class="ei">📭</div><h3>결과 없음</h3><p>검색 조건을 변경해보세요</p></div></td></tr>`;
+}else{tbody.innerHTML=f.map(s=>{const i=students.indexOf(s);return`<tr>
+<td><span class="vbadge b${s.vehicle}">${s.vehicle}호차</span></td>
+<td class="name-cell">${s.name}</td>
+<td style="font-size:12px;color:var(--text2)">${s.phone||'—'}</td>
+<td class="time-cell">${s.pickupTime||'—'}</td>
+<td class="time-cell">${s.dropoffTime||'—'}</td>
+<td>${dayChips(s.classDays)}</td>
+<td style="font-size:12px;color:var(--text2)">${s.address||'—'}</td>
+<td><div class="note-cell" title="${(s.notes||'').replace(/"/g,'&quot;')}">${s.notes||'—'}</div></td>
+<td>${s.complaints>0?`<span class="comp-chip">⚠ ${s.complaints}회</span>`:'<span style="color:var(--text2)">—</span>'}</td>
+<td><div class="actions-cell"><button class="btn btn-glass btn-icon btn-sm" onclick="openModal(${i})" title="수정">✏️</button><button class="btn btn-danger-subtle btn-icon btn-sm" onclick="delStudent(${i})" title="삭제">🗑️</button></div></td>
+</tr>`}).join('')}
+document.getElementById('rCount').innerHTML=`검색 결과 <em>${f.length}</em>명 / 전체 ${students.length}명`;
+const cc=students.filter(s=>s.complaints>0);
+document.getElementById('cSum').innerHTML=cc.length?`<span style="color:var(--danger);font-weight:700">⚠️ 컴플레인 ${cc.reduce((a,s)=>a+s.complaints,0)}건 (${cc.length}명)</span>`:'<span style="color:var(--clover);font-weight:600">✅ 컴플레인 없음</span>';
+}
+function dayChips(d){if(!d)return'<span style="color:var(--text2)">—</span>';return['월','화','수','목','금'].filter(x=>d.includes(x)).map(x=>`<span class="day-chip">${x}</span>`).join('')}
+function setupSort(){document.querySelectorAll('th.sortable').forEach(th=>{th.addEventListener('click',()=>{const k=th.dataset.k;if(sortState.k===k)sortState.dir=sortState.dir==='asc'?'desc':'asc';else sortState={k,dir:'asc'};document.querySelectorAll('th.sortable').forEach(t=>t.classList.remove('sort-asc','sort-desc'));th.classList.add(sortState.dir==='asc'?'sort-asc':'sort-desc');renderTable()})})}
+
+// SCHEDULE
+function renderSchedule(){
+const days=['월','화','수','목','금'];
+document.getElementById('dayTabs').innerHTML=days.map(d=>{const cnt=students.filter(s=>s.classDays&&s.classDays.includes(d)).length;return`<button class="dtab ${d===curDay?'active':''}" onclick="selDay('${d}')">${d}요일<span class="dc">${cnt}</span></button>`}).join('');
+renderGrid();
+}
+function selDay(d){curDay=d;renderSchedule()}
+function renderGrid(){
+const g=document.getElementById('schedGrid');
+const vs=['1','2','3'],vl={'1':'1호차','2':'2호차','3':'3호차'},vc={'1':'lv1','2':'lv2','3':'lv3'};
+g.innerHTML=vs.map(v=>{
+const vss=students.filter(s=>s.vehicle===v&&s.classDays&&s.classDays.includes(curDay));
+const tg={};vss.forEach(s=>{const k=s.pickupTime||'미정';if(!tg[k])tg[k]=[];tg[k].push(s)});
+const tk=Object.keys(tg).sort((a,b)=>a==='미정'?1:b==='미정'?-1:a.localeCompare(b));
+let body='';
+if(!tk.length)body=`<div class="lane-empty">해당 요일 이용 학생 없음</div>`;
+else body=tk.map(t=>`<div class="tg"><div class="tg-head">🕐 등원 ${t}</div>${tg[t].map(s=>`<div class="sr"><span class="sn">${s.name}</span><span class="snote">${s.notes||''}</span><span class="st">${s.pickupTime||'?'} → ${s.dropoffTime||'?'}</span></div>`).join('')}</div>`).join('');
+return`<div class="lane"><div class="lane-head ${vc[v]}">🚌 ${vl[v]}<span class="lane-cnt">${vss.length}명</span></div>${body}</div>`
+}).join('');
+}
+
+// NAV
+function go(view){
+document.querySelectorAll('.nav-item').forEach((n,i)=>n.classList.toggle('active',i===(view==='list'?0:1)));
+document.getElementById('listPanel').classList.toggle('active',view==='list');
+document.getElementById('schedPanel').classList.toggle('active',view==='schedule');
+document.querySelector('.page-title span').textContent=view==='list'?'학생 명단':'스케줄';
+}
+
+// MODAL
+function openModal(i=-1){
+editIdx=i;document.getElementById('mTitle').textContent=i>=0?'학생 정보 수정':'학생 추가';
+if(i>=0){const s=students[i];document.getElementById('mName').value=s.name;document.getElementById('mPhone').value=s.phone;document.getElementById('mVeh').value=s.vehicle;document.getElementById('mPickup').value=s.pickupTime||'';document.getElementById('mDropoff').value=s.dropoffTime||'';document.getElementById('mDays').value=s.classDays||'';document.getElementById('mAddr').value=s.address;document.getElementById('mNotes').value=s.notes||'';document.getElementById('mComp').value=s.complaints||0}
+else{['mName','mPhone','mDays','mAddr','mNotes'].forEach(id=>document.getElementById(id).value='');document.getElementById('mVeh').value='';document.getElementById('mPickup').value='';document.getElementById('mDropoff').value='';document.getElementById('mComp').value=0}
+document.getElementById('modal').classList.add('active');
+}
+function closeModal(){document.getElementById('modal').classList.remove('active');editIdx=-1}
+function saveStudent(){
+const name=document.getElementById('mName').value.trim(),veh=document.getElementById('mVeh').value;
+if(!name){toast('⚠️ 학생 이름을 입력하세요');return}
+if(!veh){toast('⚠️ 호차를 선택하세요');return}
+const data={name,phone:document.getElementById('mPhone').value.trim(),vehicle:veh,pickupTime:document.getElementById('mPickup').value,dropoffTime:document.getElementById('mDropoff').value,classDays:document.getElementById('mDays').value.trim(),address:document.getElementById('mAddr').value.trim(),notes:document.getElementById('mNotes').value.trim(),complaints:parseInt(document.getElementById('mComp').value)||0};
+if(editIdx>=0){students[editIdx]=data;toast('✅ 수정 완료')}else{students.push(data);toast('✅ 추가 완료')}
+save();renderAll();closeModal();
+}
+function delStudent(i){if(confirm(`"${students[i].name}" 삭제?`)){students.splice(i,1);save();renderAll();toast('🗑️ 삭제 완료')}}
+function resetData(){if(confirm('초기 데이터로 복원?')){students=D.map(expand);save();renderAll();toast('🔄 복원 완료')}}
+function exportCSV(){
+if(!students.length){toast('데이터 없음');return}
+const h=['호차','이름','연락처','등원','하원','요일','주소','특이사항','컴플레인'];
+let csv='\uFEFF'+h.join(',')+'\n'+students.map(s=>[s.vehicle+'호차',s.name,s.phone||'',s.pickupTime||'',s.dropoffTime||'',s.classDays||'',s.address||'',s.notes||'',s.complaints||0].map(c=>`"${c}"`).join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=`클로버_차량명단_${new Date().toISOString().split('T')[0]}.csv`;a.click();toast('📥 다운로드 완료');
+}
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2500)}
+
+document.getElementById('searchInput').addEventListener('input',renderTable);
+document.getElementById('fVeh').addEventListener('change',renderTable);
+document.getElementById('fDay').addEventListener('change',renderTable);
+document.getElementById('fStatus').addEventListener('change',renderTable);
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+init();
+</script>
+
+
+</body></html>
